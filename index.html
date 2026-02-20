@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الاختراق الشخصي</title>
+<style>
+body{
+    margin:0;
+    background: linear-gradient(120deg, #000000, #0f0f0f, #000000);
+    color:#00ff88;
+    font-family: monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+    transition: background 0.2s;
+}
+.container{
+    width:90%;
+    max-width:650px;
+    background: rgba(0,0,0,0.7);
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 20px #00ff88;
+}
+h1{
+    font-size:24px;
+    margin-bottom:20px;
+}
+p{
+    font-size:16px;
+}
+input{
+    padding:12px;
+    width:80%;
+    background:#111;
+    border:1px solid #00ff88;
+    color:#00ff88;
+    margin-top:20px;
+    font-size:16px;
+}
+button{
+    padding:10px 25px;
+    margin-top:20px;
+    background:#00ff88;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:5px;
+    transition:0.2s;
+}
+button:hover{
+    background:#00cc66;
+}
+.hidden{display:none;}
+.red{color:#ff0033;}
+.fade{animation:fadeIn 0.7s ease-in;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="start">
+<h1 id="typeText"></h1>
+<button onclick="goStep1()">ابدأ التحدي</button>
+</div>
+
+<div id="step1" class="hidden fade">
+<p>اكتب كلمة مرور "وهمية" تستخدم هذا النوع عادةً</p>
+<input type="text" id="passInput">
+<br>
+<button onclick="goStep2()">متابعة</button>
+</div>
+
+<div id="step2" class="hidden fade">
+<p>اكتب رقم مميز لديك (سنة ميلاد أو رقم تحبه)</p>
+<input type="text" id="numInput">
+<br>
+<button onclick="analyze()">تحليل</button>
+</div>
+
+<div id="loading" class="hidden fade">
+<p id="loadingText"></p>
+</div>
+
+<div id="result" class="hidden fade">
+<h2 class="red">تحليل مكتمل</h2>
+<p id="analysisText"></p>
+<hr>
+<h3>نصائح حماية حقيقية:</h3>
+<ul id="tipsList" style="text-align:left; margin-left:10px;">
+<li>استخدم كلمات مرور قوية ومعقدة.</li>
+<li>لا تعيد استخدام نفس النمط في أكثر من حساب.</li>
+<li>فعّل المصادقة الثنائية في كل حساب.</li>
+<li>تجنب الضغط على روابط مجهولة.</li>
+<li>احرص على تحديث برامجك ونظامك باستمرار.</li>
+</ul>
+<button onclick="location.reload()">أعد التجربة</button>
+<button onclick="copyTips()">انسخ النصائح</button>
+<p id="copyMsg" style="color:#00cc66; display:none; margin-top:10px;">تم نسخ النصائح!</p>
+</div>
+
+<audio id="glitchAudio" src="https://www.soundjay.com/mechanical/sounds/glitch-01.mp3" preload="auto"></audio>
+
+</div>
+
+<script>
+// تأثير كتابة تدريجي
+let text = "أغلب الناس لا يتم اختراقهم... بل يتعاونون دون أن يشعروا.";
+let i = 0;
+function typeEffect(){
+    if(i < text.length){
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect,30);
+    }
+}
+typeEffect();
+
+function goStep1(){
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("step1").classList.remove("hidden");
+}
+
+function goStep2(){
+    let pass = document.getElementById("passInput").value;
+    if(pass.length < 3){
+        alert("اكتب شيئاً أولاً");
+        return;
+    }
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function analyze(){
+    let num = document.getElementById("numInput").value;
+    if(num.length < 1){
+        alert("اكتب الرقم أولاً");
+        return;
+    }
+
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("loading").classList.remove("hidden");
+
+    let loadingSteps = [
+        "جارٍ تحليل النمط...",
+        "محاولة تخمين 1...",
+        "محاولة تخمين 2...",
+        "محاولة تخمين 3...",
+        "تم كسر النمط."
+    ];
+
+    let index = 0;
+    let interval = setInterval(function(){
+        document.getElementById("loadingText").innerHTML = loadingSteps[index];
+
+        // عند خطوة الصدمة نفعّل الصوت والوميض
+        if(index === 3){
+            let audio = document.getElementById("glitchAudio");
+            audio.currentTime = 0;
+            audio.
+            play();
+            // وميض أحمر سريع
+            document.body.style.background = "#ff0000";
+            setTimeout(()=>{document.body.style.background = "linear-gradient(120deg, #000000, #0f0f0f, #000000)";},150);
+        }
+
+        index++;
+        if(index === loadingSteps.length){
+            clearInterval(interval);
+            setTimeout(showResult,1000);
+        }
+    },800);
+}
+
+function showResult(){
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("analysisText").innerHTML =
+    "تم اكتشاف نمط شائع: كلمة + رقم شخصي<br>احتمال استخدامه في أكثر من منصة: مرتفع جداً<br>إمكانية تخمينه خلال دقائق: عالية";
+}
+
+function copyTips(){
+    let tips = document.getElementById("tipsList").innerText;
+    navigator.clipboard.writeText(tips);
+    document.getElementById("copyMsg").style.display="block";
+    setTimeout(()=>{document.getElementById("copyMsg").style.display="none";},2000);
+}
+</script>
+
+</body>
+</html>
